@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Queue Icon</title>
+  <desc id="desc">Queue icon with buffered jobs moving to workers.</desc>
+  <rect x="8" y="12" width="30" height="10" rx="3" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <rect x="8" y="27" width="30" height="10" rx="3" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <rect x="8" y="42" width="30" height="10" rx="3" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <line x1="40" y1="32" x2="58" y2="32" stroke="#0f766e" stroke-width="3"/>
+  <polygon points="54,26 62,32 54,38" fill="#0f766e"/>
+</svg>

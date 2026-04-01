@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">Goal-State Kubernetes and Ray Architecture</title>
+  <desc id="desc">Clean architecture diagram showing ingress, microservices, queue, Ray workers, data systems, and observability with non-overlapping flow lines.</desc>
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf4"/>
+      <stop offset="100%" stop-color="#fff6ea"/>
+    </linearGradient>
+    <marker id="arrowFlow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#0f766e"/>
+    </marker>
+    <marker id="arrowTrace" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ea580c"/>
+    </marker>
+    <style>
+      .bg { fill: url(#bgGradient); }
+      .title { font: 700 34px 'Segoe UI', Arial, sans-serif; fill: #1f2937; }
+      .subtitle { font: 500 18px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .zone { fill: #ffffff; stroke: #1f2937; stroke-width: 2.2; }
+      .card { fill: #ffffff; stroke: #334155; stroke-width: 2.2; }
+      .service { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2.2; }
+      .queue { fill: #ffedd5; stroke: #ea580c; stroke-width: 2.2; }
+      .compute { fill: #ccfbf1; stroke: #0f766e; stroke-width: 2.2; }
+      .data { fill: #ede9fe; stroke: #6d28d9; stroke-width: 2.2; }
+      .obs { fill: #fef3c7; stroke: #b45309; stroke-width: 2.2; }
+      .label { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #1f2937; }
+      .small { font: 600 15px 'Segoe UI', Arial, sans-serif; fill: #475569; }
+      .legend { font: 600 14px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .flow { stroke: #0f766e; stroke-width: 3.2; fill: none; marker-end: url(#arrowFlow); }
+      .trace { stroke: #ea580c; stroke-width: 2.6; fill: none; stroke-dasharray: 8 7; marker-end: url(#arrowTrace); }
+      .router { stroke: #0f766e; stroke-width: 3; fill: none; }
+      .dot { fill: #0f766e; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="980"/>
+
+  <text class="title" x="40" y="58">Goal-State Platform: Kubernetes + Ray</text>
+  <text class="subtitle" x="40" y="88">Pod-level scaling for services, task-level scaling for compute-heavy workflows.</text>
+
+  <!-- Top entry chain -->
+  <rect class="card" x="40" y="150" width="180" height="110" rx="14"/>
+  <text class="label" x="130" y="194" text-anchor="middle">Client Apps</text>
+  <text class="small" x="130" y="224" text-anchor="middle">Web | Mobile</text>
+
+  <rect class="card" x="260" y="150" width="180" height="110" rx="14"/>
+  <text class="label" x="350" y="194" text-anchor="middle">Edge Layer</text>
+  <text class="small" x="350" y="224" text-anchor="middle">CDN | WAF</text>
+
+  <rect class="card" x="480" y="150" width="180" height="110" rx="14"/>
+  <text class="label" x="570" y="194" text-anchor="middle">Ingress</text>
+  <text class="small" x="570" y="224" text-anchor="middle">NGINX | Traefik</text>
+
+  <rect class="card" x="700" y="150" width="180" height="110" rx="14"/>
+  <text class="label" x="790" y="194" text-anchor="middle">API Gateway</text>
+  <text class="small" x="790" y="224" text-anchor="middle">Routing | Policies</text>
+
+  <!-- Main zones -->
+  <rect class="zone" x="860" y="110" width="700" height="400" rx="20"/>
+  <text class="label" x="890" y="148">Microservices Namespace</text>
+
+  <rect class="zone" x="60" y="540" width="380" height="280" rx="18"/>
+  <text class="label" x="90" y="580">Data Layer</text>
+
+  <rect class="zone" x="470" y="540" width="380" height="280" rx="18"/>
+  <text class="label" x="500" y="580">Observability</text>
+
+  <rect class="zone" x="880" y="540" width="270" height="180" rx="18"/>
+  <text class="label" x="1015" y="582" text-anchor="middle">Async Queue</text>
+  <text class="small" x="1015" y="610" text-anchor="middle">Kafka | RabbitMQ</text>
+
+  <rect class="zone" x="1180" y="540" width="380" height="280" rx="18"/>
+  <text class="label" x="1210" y="582">Ray Cluster</text>
+
+  <!-- Services -->
+  <rect class="service" x="910" y="190" width="180" height="88" rx="12"/>
+  <text class="label" x="1000" y="244" text-anchor="middle">Auth Service</text>
+
+  <rect class="service" x="1110" y="190" width="180" height="88" rx="12"/>
+  <text class="label" x="1200" y="244" text-anchor="middle">Order Service</text>
+
+  <rect class="service" x="1310" y="190" width="180" height="88" rx="12"/>
+  <text class="label" x="1400" y="244" text-anchor="middle">Payment Service</text>
+
+  <rect class="service" x="1010" y="322" width="190" height="88" rx="12"/>
+  <text class="label" x="1105" y="376" text-anchor="middle">Agent API</text>
+
+  <rect class="service" x="1240" y="322" width="190" height="88" rx="12"/>
+  <text class="label" x="1335" y="376" text-anchor="middle">Reporting API</text>
+
+  <!-- Data -->
+  <rect class="data" x="110" y="640" width="130" height="90" rx="12"/>
+  <text class="label" x="175" y="694" text-anchor="middle">PostgreSQL</text>
+
+  <rect class="data" x="270" y="640" width="130" height="90" rx="12"/>
+  <text class="label" x="335" y="694" text-anchor="middle">Redis</text>
+
+  <!-- Observability -->
+  <rect class="obs" x="520" y="640" width="100" height="90" rx="12"/>
+  <text class="label" x="570" y="694" text-anchor="middle">Metrics</text>
+
+  <rect class="obs" x="640" y="640" width="100" height="90" rx="12"/>
+  <text class="label" x="690" y="694" text-anchor="middle">Logs</text>
+
+  <rect class="obs" x="760" y="640" width="90" height="90" rx="12"/>
+  <text class="label" x="805" y="694" text-anchor="middle">Traces</text>
+
+  <!-- Queue and Ray nodes -->
+  <rect class="queue" x="930" y="620" width="170" height="82" rx="12"/>
+  <text class="label" x="1015" y="670" text-anchor="middle">Queue Topic</text>
+
+  <rect class="compute" x="1215" y="620" width="150" height="80" rx="12"/>
+  <text class="label" x="1290" y="668" text-anchor="middle">Ray Head</text>
+
+  <rect class="compute" x="1390" y="585" width="140" height="70" rx="12"/>
+  <text class="label" x="1460" y="628" text-anchor="middle">Worker A</text>
+
+  <rect class="compute" x="1390" y="700" width="140" height="70" rx="12"/>
+  <text class="label" x="1460" y="743" text-anchor="middle">Worker B</text>
+
+  <!-- Primary flow: entry path -->
+  <line class="flow" x1="220" y1="205" x2="260" y2="205"/>
+  <line class="flow" x1="440" y1="205" x2="480" y2="205"/>
+  <line class="flow" x1="660" y1="205" x2="700" y2="205"/>
+
+  <!-- Router spine above service cards to avoid text strike-through -->
+  <path class="flow" d="M 880 205 L 940 170"/>
+  <line class="router" x1="940" y1="170" x2="1490" y2="170"/>
+  <circle class="dot" cx="1000" cy="170" r="4"/>
+  <circle class="dot" cx="1200" cy="170" r="4"/>
+  <circle class="dot" cx="1400" cy="170" r="4"/>
+  <line class="flow" x1="1000" y1="170" x2="1000" y2="190"/>
+  <line class="flow" x1="1200" y1="170" x2="1200" y2="190"/>
+  <line class="flow" x1="1400" y1="170" x2="1400" y2="190"/>
+
+  <!-- Service to queue routing (routed below cards) -->
+  <polyline class="flow" points="1200,278 1200,540 1015,540 1015,620"/>
+  <polyline class="flow" points="1105,410 1105,515 980,515 980,620"/>
+  <polyline class="flow" points="1335,410 1335,520 1050,520 1050,620"/>
+
+  <!-- Queue to Ray -->
+  <line class="flow" x1="1100" y1="700" x2="1215" y2="700"/>
+  <line class="flow" x1="1365" y1="640" x2="1390" y2="605"/>
+  <line class="flow" x1="1365" y1="680" x2="1390" y2="735"/>
+
+  <!-- Ray to data persistence routed beneath nodes -->
+  <polyline class="flow" points="1460,770 1460,790 175,790 175,730"/>
+  <polyline class="flow" points="1425,790 335,790 335,730"/>
+
+  <!-- Telemetry paths (dashed orange) -->
+  <polyline class="trace" points="790,260 790,600 570,600 570,640"/>
+  <polyline class="trace" points="1200,278 1200,605 690,605 690,640"/>
+  <polyline class="trace" points="1215,661 900,661 805,661 805,640"/>
+
+  <rect x="40" y="875" width="1520" height="70" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text class="legend" x="70" y="917">Primary flow: solid teal arrows | Telemetry flow: dashed orange arrows | Kubernetes orchestrates pods; Ray orchestrates distributed task execution.</text>
+</svg>

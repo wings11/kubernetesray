@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes and Ray Scaling Layers</title>
+  <desc id="desc">Comparison between pod-level scaling in Kubernetes and task-level scaling in Ray with a combined operating model.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#0f766e"/>
+    </marker>
+    <style>
+      .bg { fill: #fffaf4; }
+      .title { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #1f2937; }
+      .card { fill: #ffffff; stroke: #1f2937; stroke-width: 2.2; }
+      .left { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2.2; }
+      .right { fill: #ccfbf1; stroke: #0f766e; stroke-width: 2.2; }
+      .merge { fill: #ffedd5; stroke: #ea580c; stroke-width: 2.2; }
+      .h1 { font: 700 22px 'Segoe UI', Arial, sans-serif; fill: #1f2937; }
+      .h2 { font: 600 18px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .txt { font: 500 16px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .flow { stroke: #0f766e; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1280" height="720"/>
+  <text class="title" x="40" y="56">Scaling Model: Infrastructure Layer + Compute Layer</text>
+
+  <rect class="left" x="60" y="110" width="540" height="430" rx="18"/>
+  <text class="h1" x="90" y="160">Layer 1: Kubernetes Pod Scaling</text>
+  <text class="h2" x="90" y="200">Scale Unit: Deployments and Pod Replicas</text>
+  <text class="txt" x="90" y="246">- Best for APIs, stateless workers, and queue consumers</text>
+  <text class="txt" x="90" y="278">- Controls: HPA, KEDA, Cluster Autoscaler</text>
+  <text class="txt" x="90" y="310">- Throughput increases by adding more pod copies</text>
+  <text class="txt" x="90" y="342">- Typical metric targets: CPU, memory, queue lag</text>
+  <text class="txt" x="90" y="374">- Failure domain: pod or node level</text>
+
+  <rect class="card" x="90" y="410" width="470" height="100" rx="12"/>
+  <text class="h2" x="110" y="450">Rule of Thumb</text>
+  <text class="txt" x="110" y="482">Required replicas n ~= ceil(peak_rps / per_pod_rps)</text>
+
+  <rect class="right" x="680" y="110" width="540" height="430" rx="18"/>
+  <text class="h1" x="710" y="160">Layer 2: Ray Task and Actor Scaling</text>
+  <text class="h2" x="710" y="200">Scale Unit: Tasks, Actors, and Worker Slots</text>
+  <text class="txt" x="710" y="246">- Best for AI pipelines, parallel jobs, multi-agent workflows</text>
+  <text class="txt" x="710" y="278">- Controls: Ray Autoscaler, worker groups, resource tags</text>
+  <text class="txt" x="710" y="310">- Throughput increases by splitting one job into parallel tasks</text>
+  <text class="txt" x="710" y="342">- Supports coordination through object store and actor model</text>
+  <text class="txt" x="710" y="374">- Failure domain: task/actor and worker process level</text>
+
+  <rect class="card" x="710" y="410" width="470" height="100" rx="12"/>
+  <text class="h2" x="730" y="450">Rule of Thumb</text>
+  <text class="txt" x="730" y="482">Required parallelism p ~= throughput_qps * avg_task_seconds</text>
+
+  <line class="flow" x1="600" y1="325" x2="680" y2="325"/>
+
+  <rect class="merge" x="260" y="575" width="760" height="100" rx="14"/>
+  <text class="h1" x="290" y="620">Combined Operating Model</text>
+  <text class="txt" x="290" y="650">Kubernetes handles elastic infrastructure; Ray handles distributed computation and orchestration.</text>
+</svg>

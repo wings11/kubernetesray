@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Service Icon</title>
+  <desc id="desc">Application service represented as a box with ingress and egress arrows.</desc>
+  <rect x="8" y="10" width="48" height="44" rx="8" fill="#fff7ed" stroke="#1f2937" stroke-width="2.5"/>
+  <rect x="19" y="22" width="26" height="20" rx="4" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <line x1="4" y1="32" x2="18" y2="32" stroke="#ea580c" stroke-width="2.5"/>
+  <polygon points="18,28 24,32 18,36" fill="#ea580c"/>
+  <line x1="46" y1="32" x2="60" y2="32" stroke="#0f766e" stroke-width="2.5"/>
+  <polygon points="46,28 40,32 46,36" fill="#0f766e"/>
+</svg>

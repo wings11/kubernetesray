@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" role="img" aria-labelledby="title desc">
+  <title id="title">Implementation Roadmap</title>
+  <desc id="desc">Four-phase roadmap for Kubernetes and Ray adoption from foundation to production hardening.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #fffaf4; }
+      .title { font: 700 30px 'Segoe UI', Arial, sans-serif; fill: #1f2937; }
+      .phase1 { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2.2; }
+      .phase2 { fill: #ccfbf1; stroke: #0f766e; stroke-width: 2.2; }
+      .phase3 { fill: #ffedd5; stroke: #ea580c; stroke-width: 2.2; }
+      .phase4 { fill: #ede9fe; stroke: #6d28d9; stroke-width: 2.2; }
+      .h1 { font: 700 20px 'Segoe UI', Arial, sans-serif; fill: #1f2937; }
+      .txt { font: 500 15px 'Segoe UI', Arial, sans-serif; fill: #334155; }
+      .flow { stroke: #334155; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1440" height="520"/>
+  <text class="title" x="40" y="58">Adoption Roadmap: From Basic Kubernetes to Production-Grade Kubernetes + Ray</text>
+
+  <rect class="phase1" x="40" y="110" width="320" height="300" rx="16"/>
+  <text class="h1" x="64" y="150">Phase 1: Foundation</text>
+  <text class="txt" x="64" y="184">- Containerize all services</text>
+  <text class="txt" x="64" y="212">- Add probes and resource limits</text>
+  <text class="txt" x="64" y="240">- Deploy ingress and namespaces</text>
+  <text class="txt" x="64" y="268">- Stand up basic dashboards</text>
+
+  <rect class="phase2" x="390" y="110" width="320" height="300" rx="16"/>
+  <text class="h1" x="414" y="150">Phase 2: Elasticity</text>
+  <text class="txt" x="414" y="184">- Enable HPA and autoscaler</text>
+  <text class="txt" x="414" y="212">- Add queue-based scaling</text>
+  <text class="txt" x="414" y="240">- Implement retries and timeouts</text>
+  <text class="txt" x="414" y="268">- Validate with load testing</text>
+
+  <rect class="phase3" x="740" y="110" width="320" height="300" rx="16"/>
+  <text class="h1" x="764" y="150">Phase 3: Ray Integration</text>
+  <text class="txt" x="764" y="184">- Deploy KubeRay operator</text>
+  <text class="txt" x="764" y="212">- Add Ray head and worker groups</text>
+  <text class="txt" x="764" y="240">- Migrate heavy jobs to Ray</text>
+  <text class="txt" x="764" y="268">- Add Ray-specific telemetry</text>
+
+  <rect class="phase4" x="1090" y="110" width="320" height="300" rx="16"/>
+  <text class="h1" x="1114" y="150">Phase 4: Hardening</text>
+  <text class="txt" x="1114" y="184">- Enforce RBAC and NetworkPolicy</text>
+  <text class="txt" x="1114" y="212">- Add canary or blue/green delivery</text>
+  <text class="txt" x="1114" y="240">- Automate rollback triggers</text>
+  <text class="txt" x="1114" y="268">- Run chaos and failure drills</text>
+
+  <line class="flow" x1="360" y1="260" x2="390" y2="260"/>
+  <line class="flow" x1="710" y1="260" x2="740" y2="260"/>
+  <line class="flow" x1="1060" y1="260" x2="1090" y2="260"/>
+
+  <text class="txt" x="40" y="460">Delivery objective: stable service operations, predictable scaling behavior, and distributed compute capability for agent/AI workloads.</text>
+</svg>
